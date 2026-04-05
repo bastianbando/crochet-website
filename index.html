@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>StitchCraft Co. - Handmade Crochet Creations</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: #fdf6ec;
+  color: #3d2b1f;
+  line-height: 1.7;
+}
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.btn-primary { background: #c0795a; color: #fff; }
+.btn-secondary { background: #7a9e7e; color: #fff; }
+.btn-outline { background: transparent; border: 2px solid #c0795a; color: #c0795a; }
+
+/* Navbar */
+nav {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  z-index: 1000;
+  padding: 18px 40px;
+}
+nav .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav .logo { font-size: 26px; font-weight: 700; color: #c0795a; font-family: 'Playfair Display', serif; }
+nav ul { display: flex; list-style: none; gap: 32px; }
+nav ul li a { text-decoration: none; color: #3d2b1f; font-weight: 500; transition: color 0.2s; }
+nav ul li a:hover { color: #c0795a; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 28px; height: 3px; background: #c0795a; transition: 0.3s; }
+@media (max-width: 768px) {
+  nav ul { 
+    position: absolute; 
+    top: 70px; 
+    right: 0; 
+    background: #fff; 
+    flex-direction: column; 
+    width: 100%; 
+    padding: 20px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: none;
+  }
+  nav ul.active { display: flex; }
+  .hamburger { display: flex; }
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #fdf6ec 0%, #f5e6d3 100%);
+  text-align: center;
+  padding: 120px 20px;
+}
+.hero h1 { font-size: 56px; margin-bottom: 20px; color: #3d2b1f; }
+.hero p { font-size: 20px; color: #6b5244; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero .cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Features */
+.features {
+  background: #fff9f2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding: 60px 40px;
+  text-align: center;
+}
+.features .feature { padding: 20px; }
+.features .feature .icon { font-size: 48px; margin-bottom: 12px; }
+.features .feature h3 { font-size: 18px; color: #c0795a; }
+
+/* Products */
+#shop h2 { text-align: center; font-size: 42px; margin-bottom: 50px; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+.product-card {
+  background: #fff9f2;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+.product-card .img-placeholder {
+  width: 100%;
+  height: 200px;
+  background: #e8d7c3;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+.product-card h3 { font-size: 24px; margin-bottom: 8px; }
+.product-card p { color: #6b5244; margin-bottom: 12px; }
+.product-card .price { font-size: 28px; font-weight: 700; color: #c0795a; margin-bottom: 16px; }
+
+/* Custom Order */
+#custom {
+  background: #fff9f2;
+}
+#custom h2 { text-align: center; font-size: 42px; margin-bottom: 50px; }
+.custom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .custom-grid { grid-template-columns: 1fr; }
+}
+.custom-info h3 { font-size: 28px; margin-bottom: 20px; }
+.custom-info ul { list-style: none; margin-top: 20px; }
+.custom-info ul li { padding: 12px 0; padding-left: 30px; position: relative; }
+.custom-info ul li::before { content: '🧶'; position: absolute; left: 0; }
+.custom-form input, .custom-form textarea, .custom-form select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 2px solid #e8d7c3;
+  border-radius: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+}
+.custom-form textarea { resize: vertical; min-height: 120px; }
+.custom-form button { width: 100%; }
+
+/* About */
+#about { text-align: center; }
+#about h2 { font-size: 42px; margin-bottom: 30px; }
+#about p { max-width: 700px; margin: 0 auto; font-size: 18px; line-height: 1.8; color: #6b5244; }
+
+/* Testimonials */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+.testimonial {
+  background: #fff9f2;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+}
+.testimonial .stars { color: #f4a261; font-size: 24px; margin-bottom: 16px; }
+.testimonial p { font-style: italic; margin-bottom: 16px; color: #6b5244; }
+.testimonial .name { font-weight: 700; color: #c0795a; }
+
+/* Footer */
+footer {
+  background: #3d2b1f;
+  color: #fdf6ec;
+  padding: 50px 20px;
+  text-align: center;
+}
+footer .logo { font-size: 28px; font-family: 'Playfair Display', serif; margin-bottom: 12px; }
+footer p { margin-bottom: 20px; }
+footer .socials { display: flex; gap: 20px; justify-content: center; font-size: 32px; margin-bottom: 30px; }
+footer .socials a { text-decoration: none; transition: transform 0.2s; }
+footer .socials a:hover { transform: scale(1.2); }
+footer .copy { font-size: 14px; color: #a89284; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #7a9e7e;
+  color: #fff;
+  padding: 18px 28px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 2000;
+  font-weight: 600;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">🧶 StitchCraft Co.</div>
+    <ul id="navMenu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#custom">Custom Order</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Handmade with Love, Made for You</h1>
+  <p>Every piece is uniquely crafted with care. From cozy blankets to adorable amigurumi, we bring your crochet dreams to life.</p>
+  <div class="cta">
+    <a href="#shop" class="btn btn-primary">Shop Now</a>
+    <a href="#custom" class="btn btn-outline">Order Custom</a>
+  </div>
+</section>
+
+<div class="features">
+  <div class="feature">
+    <div class="icon">🧵</div>
+    <h3>100% Handmade</h3>
+    <p>Every stitch crafted by hand</p>
+  </div>
+  <div class="feature">
+    <div class="icon">✨</div>
+    <h3>Custom Orders</h3>
+    <p>Your vision, our craft</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🌍</div>
+    <h3>Worldwide Shipping</h3>
+    <p>We deliver everywhere</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🌿</div>
+    <h3>Eco-Friendly Yarn</h3>
+    <p>Sustainable materials</p>
+  </div>
+</div>
+
+<section id="shop">
+  <h2>Our Creations</h2>
+  <div class="products">
+    <div class="product-card">
+      <div class="img-placeholder" style="background: #f4a7b9;">🧢</div>
+      <h3>Cozy Beanie</h3>
+      <p>Warm and stylish for chilly days</p>
+      <div class="price">$24</div>
+      <button class="btn btn-primary" onclick="addToCart('Cozy Beanie')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder" style="background: #a8d8ea;">👶</div>
+      <h3>Baby Blanket</h3>
+      <p>Soft, gentle, perfect for little ones</p>
+      <div class="price">$48</div>
+      <button class="btn btn-primary" onclick="addToCart('Baby Blanket')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder" style="background: #f9caa7;">🐻</div>
+      <h3>Amigurumi Bear</h3>
+      <p>Adorable companion for all ages</p>
+      <div class="price">$32</div>
+      <button class="btn btn-primary" onclick="addToCart('Amigurumi Bear')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder" style="background: #c9e4ca;">🛍️</div>
+      <h3>Market Bag</h3>
+      <p>Eco-friendly and practical</p>
+      <div class="price">$28</div>
+      <button class="btn btn-primary" onclick="addToCart('Market Bag')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder" style="background: #d4a5a5;">🧣</div>
+      <h3>Chunky Scarf</h3>
+      <p>Luxuriously warm and cozy</p>
+      <div class="price">$36</div>
+      <button class="btn btn-primary" onclick="addToCart('Chunky Scarf')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder" style="background: #b8d4b8;">🌵</div>
+      <h3>Succulent Pot</h3>
+      <p>Charming home decor accent</p>
+      <div class="price">$18</div>
+      <button class="btn btn-primary" onclick="addToCart('Succulent Pot')">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="custom">
+  <h2>Custom Orders</h2>
+  <div class="custom-grid">
+    <div class="custom-info">
+      <h3>Make it Yours</h3>
+      <p>We love bringing your unique ideas to life! Whether it's a personalized baby blanket, a special amigurumi character, or a custom home decor piece, we're here to help.</p>
+      <ul>
+        <li>Choose your style & design</li>
+        <li>Pick your yarn color & texture</li>
+        <li>Add custom measurements</li>
+        <li>We craft it with care</li>
+        <li>Delivered to your door</li>
+      </ul>
+    </div>
+    <form class="custom-form" onsubmit="submitCustomOrder(event)">
+      <input type="text" placeholder="Your Name" required/>
+      <input type="email" placeholder="Your Email" required/>
+      <textarea placeholder="Describe your dream crochet item..." required></textarea>
+      <input type="text" placeholder="Yarn color preference (e.g., pastel blue)"/>
+      <select>
+        <option>Select size</option>
+        <option>Small</option>
+        <option>Medium</option>
+        <option>Large</option>
+        <option>Custom</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Submit Order Request</button>
+    </form>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Our Story 💕</h2>
+  <p>StitchCraft Co. was born from a passion for creating beautiful, handmade pieces that bring joy to everyday life. Each item is lovingly crafted with premium, eco-friendly yarns and attention to every detail. We believe in slow fashion, sustainable practices, and the magic of handmade.</p>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Absolutely beautiful blanket! The quality is outstanding and you can tell it was made with so much care."</p>
+      <div class="name">— Sarah M.</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"My daughter loves her amigurumi bear! It's now her favorite bedtime companion. Highly recommend!"</p>
+      <div class="name">— James L.</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Custom order process was so easy and the final product exceeded my expectations. Thank you!"</p>
+      <div class="name">— Emily R.</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="logo">🧶 StitchCraft Co.</div>
+  <p>Handmade crochet creations, crafted with love</p>
+  <div class="socials">
+    <a href="#">📷</a>
+    <a href="#">📌</a>
+    <a href="#">👍</a>
+  </div>
+  <div class="copy">&copy; 2024 StitchCraft Co. All rights reserved.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navMenu').classList.toggle('active');
+}
+
+function addToCart(item) {
+  showToast('Added to cart! 🧶 ' + item);
+}
+
+function submitCustomOrder(e) {
+  e.preventDefault();
+  showToast('Order request submitted! We\'ll be in touch soon. 💌');
+  e.target.reset();
+}
+
+function showToast(msg) {
+  var toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(function() {
+    toast.classList.remove('show');
+  }, 3000);
+}
+
+// Active nav on scroll
+window.addEventListener('scroll', function() {
+  var sections = document.querySelectorAll('section');
+  var navLinks = document.querySelectorAll('nav ul li a');
+  var scrollPos = window.scrollY + 100;
+  
+  sections.forEach(function(section) {
+    var top = section.offsetTop;
+    var height = section.offsetHeight;
+    var id = section.getAttribute('id');
+    
+    if (scrollPos >= top && scrollPos < top + height) {
+      navLinks.forEach(function(link) {
+        link.style.color = '#3d2b1f';
+        if (link.getAttribute('href') === '#' + id) {
+          link.style.color = '#c0795a';
+        }
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>
